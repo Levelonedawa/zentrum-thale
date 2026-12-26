@@ -1,0 +1,24 @@
+{
+  "name": {
+    "de": "Tibetisch-Buddhistisches Zentrum Thale",
+    "en": "Tibetan Buddhist Centre Thale",
+    "zh": "塔勒藏传佛教中心"
+  },
+  "nameTibetan": "བོད་བརྒྱུད་ནང་བསྟན་ལྟེ་གནས།",
+  "domain": "",
+  "showExamples": true,
+  "address": { "street": "", "zip": "06502", "city": "Thale" },
+  "email": "",
+  "phone": "",
+  "openingHours": { "de": "", "en": "", "zh": "" },
+  "map": { "lat": 51.7487, "lon": 11.0432, "zoom": 14 },
+  "tradition": { "de": "", "en": "", "zh": "" },
+  "formEndpoint": "",
+  "newsletterUrl": "",
+  "bank": { "holder": "", "iban": "", "bic": "", "bankName": "" },
+  "paypalUrl": "",
+  "taxDeductible": false,
+  "livestreamYoutubeId": "",
+  "social": { "instagram": "", "facebook": "", "youtube": "", "whatsapp": "", "telegram": "" },
+  "legal": { "entity": "", "representative": "", "register": "", "registerNumber": "", "responsible": "" }
+}

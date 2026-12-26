@@ -1,0 +1,59 @@
+# Bearbeitung im Browser über https://app.pagescms.org (freiwillig, die Website braucht es nicht)
+media:
+  input: static/images
+  output: images
+content:
+  - name: news
+    label: 新闻 Aktuelles
+    type: collection
+    path: content/news
+    filename: "{year}-{month}-{day}-{fields.title_de}.md"
+    view:
+      fields: [title_de, date]
+      sort: [date]
+    fields:
+      - { name: date, label: 日期 Datum, type: date, required: true }
+      - { name: title_de, label: Titel deutsch, type: string, required: true }
+      - { name: title_en, label: Title English, type: string }
+      - { name: title_zh, label: 中文标题, type: string }
+      - { name: image, label: 图片 Bild, type: image }
+      - name: motif
+        label: 无图时的图案 Motiv ohne Bild
+        type: select
+        options: { values: [rad, lotus, lampe, schirm, stupa, muschel, vase, knoten, banner, fische] }
+      - { name: body, label: "Text (de, dann <!-- en -->, dann <!-- zh -->)", type: code }
+  - name: events
+    label: 活动 Termine
+    type: file
+    path: content/events.json
+    list: true
+    fields:
+      - { name: id, label: "ID (kurz, ohne Leerzeichen)", type: string, required: true }
+      - { name: example, label: 示例 Beispiel, type: boolean }
+      - name: category
+        type: select
+        options: { values: [meditation, lehre, ritual, kultur] }
+      - { name: date, label: 开始日期 Datum, type: date, required: true }
+      - { name: endDate, label: 结束日期 Enddatum, type: date }
+      - name: repeat
+        label: 重复 Wiederholung
+        type: select
+        options: { values: [weekly, biweekly] }
+      - { name: until, label: 重复至 Bis, type: date }
+      - { name: start, label: "Beginn 19:00", type: string }
+      - { name: end, label: "Ende 20:15", type: string }
+      - { name: online, label: 线上 Online, type: boolean }
+      - { name: title, type: object, fields: [{ name: de, type: string }, { name: en, type: string }, { name: zh, type: string }] }
+      - { name: text, type: object, fields: [{ name: de, type: text }, { name: en, type: text }, { name: zh, type: text }] }
+      - { name: place, type: object, fields: [{ name: de, type: string }, { name: en, type: string }, { name: zh, type: string }] }
+      - { name: teacher, type: object, fields: [{ name: de, type: string }, { name: en, type: string }, { name: zh, type: string }] }
+      - { name: cost, type: object, fields: [{ name: de, type: string }, { name: en, type: string }, { name: zh, type: string }] }
+  - name: gallery
+    label: 图片 Bilder
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - { name: image, type: image }
+      - { name: motif, type: string }
+      - { name: caption, type: object, fields: [{ name: de, type: string }, { name: en, type: string }, { name: zh, type: string }] }
