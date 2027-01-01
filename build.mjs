@@ -77,7 +77,7 @@ function build() {
         return `<li class="has"><button class="top" type="button" aria-expanded="false"${cur ? ' data-current' : ''}>${label(top)}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button><ul>${subs.map((s) => `<li><a href="${link(s)}"${s === main ? ' aria-current="page"' : ''}>${label(s)}</a></li>`).join('')}</ul></li>`;
       }).join('');
       const soc = Object.entries(C.social).filter(([, v]) => v).map(([k, v]) => `<li><a href="${esc(v)}" rel="noopener me">${k[0].toUpperCase() + k.slice(1)}</a></li>`).join('');
-      const ld = !slug ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': ['BuddhistTemple', 'Organization'], name: NAME, alternateName: [SUB, C.nameTibetan], logo: SITE ? SITE + '/logo.webp' : undefined, address: { '@type': 'PostalAddress', streetAddress: C.address.street || undefined, postalCode: C.address.zip, addressLocality: C.address.city, addressCountry: 'DE' }, email: C.email || undefined, telephone: C.phone || undefined, url: SITE || undefined }).replace(/</g, '\\u003c')}</script>` : '';
+      const ld = !slug ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': ['BuddhistTemple', 'Organization'], name: NAME, alternateName: [SUB, C.nameTibetan], logo: SITE ? SITE + '/logo-dunkel.webp' : undefined, address: { '@type': 'PostalAddress', streetAddress: C.address.street || undefined, postalCode: C.address.zip, addressLocality: C.address.city, addressCountry: 'DE' }, email: C.email || undefined, telephone: C.phone || undefined, url: SITE || undefined }).replace(/</g, '\\u003c')}</script>` : '';
       const data = { lang: L, root: R, base: link(''), ui: uiAll, email: C.email, endpoint: C.formEndpoint, bank: C.bank, map: C.map, name: NAME };
       const html = `<!doctype html>
 <html lang="${HTMLLANG[L]}">
@@ -89,7 +89,7 @@ function build() {
 <meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${SITE}/${dir}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE}/${l === 'de' ? '' : l + '/'}${slug ? slug + '/' : ''}">`).join('')}` : ''}
 <meta name="theme-color" content="#6E1A23">
-<link rel="icon" href="${R}icon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="${R}icon-192.png"><link rel="manifest" href="${R}manifest.webmanifest">
+<link rel="icon" href="${R}icon-64.png" sizes="64x64" type="image/png"><link rel="icon" href="${R}icon-64-hell.png" sizes="64x64" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="${R}icon-192.png"><link rel="manifest" href="${R}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${esc(NAME)}" href="${R}${LP}feed.xml">
 <link rel="preload" href="${R}assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}assets/css/fonts.css">${L === 'zh' ? `<link rel="stylesheet" href="${R}assets/css/fonts-zh.css">` : ''}<link rel="stylesheet" href="${R}assets/css/site.css">
@@ -100,7 +100,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 <body class="${cls}">
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site"><div class="bar">
-<a class="brand" href="${link('')}"><img src="${R}logo.webp" width="68" height="68" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
+<a class="brand" href="${link('')}"><img class="l-dunkel" src="${R}logo-dunkel.webp" width="752" height="900" alt=""><img class="l-hell" src="${R}logo-hell.webp" width="752" height="900" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
 <nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a><div class="lang lang-m" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''}>${LNAME[l]}</a>`).join('')}</div></nav>
 <div class="tools">
 <div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中', bo: 'བོད' }[l]}</a>`).join('')}</div>
@@ -112,7 +112,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 ${fill(body)}
 </main>
 <footer class="site">${frieze()}<div class="wrap foot">
-<div class="foot-lead"><img src="${R}logo.webp" width="190" height="190" alt="${esc(NAME)}" loading="lazy"><p>${u.dedication}</p></div>
+<div class="foot-lead"><img src="${R}logo-hell.webp" width="752" height="900" alt="${esc(NAME)}" loading="lazy"><p>${L === 'bo' ? u.dedication.replace('། །', '།<br>') : u.dedication}</p></div>
 <div><h2>${u.footer_contact}</h2><p>${esc(NAME)}<br>${esc(SUB)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</p><p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : `${u.f_email}: ${u.soon}`}${C.phone ? `<br><a href="tel:${C.phone.replace(/[^+\d]/g, '')}">${esc(C.phone)}</a>` : ''}</p>${soc ? `<ul class="plain">${soc}</ul>` : ''}</div>
 <nav aria-label="${u.menu}"><ul class="plain cols">${['zentrum', 'buddhismus', 'praxis', 'programm', 'feiertage', 'butterlampen', 'mediathek', 'glossar', 'aktuelles', 'besuch', 'mitmachen', 'spenden', 'kontakt'].map((s) => `<li><a href="${link(s)}">${label(s)}</a></li>`).join('')}</ul></nav>
 <div class="foot-end"><ul class="plain row"><li><a href="${link('impressum')}">${u.nav_impressum}</a></li><li><a href="${link('datenschutz')}">${u.nav_datenschutz}</a></li><li><a href="${R}${LP}feed.xml">RSS</a></li></ul><p>${u.credits}</p></div>
@@ -157,7 +157,7 @@ ${frieze()}
     // ---- Zentrum
     const z = T.zentrum;
     const gloss = (name) => GL.find((g) => g.t.de === name);
-    std('zentrum', `<section><div class="wrap split namebox"><img src="{{R}}logo.webp" width="420" height="420" alt="${esc(NAME)}"><div><p class="tib" lang="bo">${C.nameTibetan}</p><h2>${t(z.name_h)}</h2><p class="big">${t(z.name_p)}</p></div></div></section>
+    std('zentrum', `<section><div class="wrap split namebox"><div class="biglogo"><img class="l-dunkel" src="{{R}}logo-dunkel.webp" width="752" height="900" alt="${esc(NAME)}"><img class="l-hell" src="{{R}}logo-hell.webp" width="752" height="900" alt="${esc(NAME)}"></div><div><p class="tib" lang="bo">${C.nameTibetan}</p><h2>${t(z.name_h)}</h2><p class="big">${t(z.name_p)}</p></div></div></section>
 <section class="tint"><div class="wrap split"><h2>${t(z.why_h)}</h2><div class="prose">${z.why_p.map((p) => `<p>${t(p)}</p>`).join('')}</div></div></section>
 <section><div class="wrap"><h2>${t(z.do_h)}</h2><ul class="four">${z.do.map((d) => `<li>${symbol(d.motif)}<h3>${t(d.t)}</h3><p>${t(d.d)}</p></li>`).join('')}</ul></div></section>
 <section class="tint"><div class="wrap split"><h2>${t(z.trad_h)}</h2><div class="prose"><p>${t(C.tradition) ? esc(t(C.tradition)) : t(z.trad_p)}</p></div></div></section>

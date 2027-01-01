@@ -46,7 +46,7 @@ Impressum 和 Datenschutz 是模板，黄色标记处要填写，发布前请找
 | 新闻 | `content/news/日期-标题.md`（复制一篇旧的来改） |
 | 老师 | `content/teachers.json` |
 | 照片 | 图片放 `static/images/`，在 `content/gallery.json` 的 `image` 写 `images/文件名.jpg` |
-| Logo | `static/logo.webp`，小图标 `static/icon-*.png` |
+| Logo | `static/logo-dunkel.webp`（浅色背景用）、`static/logo-hell.webp`（深色背景用），小图标 `static/icon-*.png` |
 | 视频、音频、PDF | `content/media.json` |
 | 页面文字 | `content/pages.json` |
 | 按钮和菜单文字 | `content/ui.json` |
