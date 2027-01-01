@@ -1,18 +1,15 @@
 {
-  "name": {
-    "de": "Tibetisch-Buddhistisches Zentrum Thale",
-    "en": "Tibetan Buddhist Centre Thale",
-    "zh": "塔勒藏传佛教中心"
-  },
-  "nameTibetan": "བོད་བརྒྱུད་ནང་བསྟན་ལྟེ་གནས།",
+  "name": { "de": "Samten Dropen Ling", "en": "Samten Dropen Ling", "zh": "Samten Dropen Ling", "bo": "བསམ་གཏན་འགྲོ་ཕན་གླིང་།" },
+  "descriptor": { "de": "Tibetisch-Buddhistisches Zentrum Thale", "en": "Tibetan Buddhist Centre Thale", "zh": "塔勒藏传佛教中心", "bo": "ཐ་ལེའི་བོད་བརྒྱུད་ནང་བསྟན་ལྟེ་གནས།" },
+  "nameTibetan": "བསམ་གཏན་འགྲོ་ཕན་གླིང་།",
   "domain": "",
   "showExamples": true,
   "address": { "street": "", "zip": "06502", "city": "Thale" },
   "email": "",
   "phone": "",
-  "openingHours": { "de": "", "en": "", "zh": "" },
+  "openingHours": { "de": "", "en": "", "zh": "", "bo": "" },
   "map": { "lat": 51.7487, "lon": 11.0432, "zoom": 14 },
-  "tradition": { "de": "", "en": "", "zh": "" },
+  "tradition": { "de": "", "en": "", "zh": "", "bo": "" },
   "formEndpoint": "",
   "newsletterUrl": "",
   "bank": { "holder": "", "iban": "", "bic": "", "bankName": "" },

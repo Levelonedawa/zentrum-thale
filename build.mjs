@@ -2,13 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { symbol, motifPanel, scene, friezeTile, favicon, frieze } from './src/art.mjs';
+import { symbol, motifPanel, scene, friezeTile, frieze } from './src/art.mjs';
 import { holyDays, expandEvents, toTibetan, tibDigits, fromTibetan, YEARLY, MONTHLY } from './src/js/tibcal.js';
-import { esc, eventRow, fmt, berlinToday, addDays, tibDateText } from './src/js/events.js';
+import { esc, eventRow, fmt, dayNum, num, berlinToday, addDays, tibDateText } from './src/js/events.js';
 import * as legal from './src/legal.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname), OUT = path.join(ROOT, 'dist');
-const LANGS = ['de', 'en', 'zh'], HTMLLANG = { de: 'de', en: 'en', zh: 'zh-Hans' }, LNAME = { de: 'Deutsch', en: 'English', zh: '中文' };
+const LANGS = ['de', 'en', 'zh', 'bo'], HTMLLANG = { de: 'de', en: 'en', zh: 'zh-Hans', bo: 'bo' }, LNAME = { de: 'Deutsch', en: 'English', zh: '中文', bo: 'བོད་ཡིག' };
 
 function build() {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', p), 'utf8'));
@@ -24,7 +24,7 @@ function build() {
   for (const d of ['css', 'js', 'fonts']) fs.cpSync(path.join(ROOT, 'src', d), path.join(OUT, 'assets', d), { recursive: true });
   fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true, filter: (p) => !p.endsWith('.gitkeep') });
   const write = (p, s) => { const q = path.join(OUT, p); fs.mkdirSync(path.dirname(q), { recursive: true }); fs.writeFileSync(q, s); };
-  write('assets/frieze.svg', friezeTile); write('favicon.svg', favicon); write('.nojekyll', '');
+  write('assets/frieze.svg', friezeTile); write('.nojekyll', '');
   if (C.domain) write('CNAME', C.domain + '\n');
 
   // ---- Nachrichten
@@ -43,21 +43,21 @@ function build() {
     const raw = fs.readFileSync(path.join(ROOT, 'content/news', file), 'utf8').replace(/\r/g, '');
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) { warn.push(`content/news/${file}: Kopfbereich zwischen --- fehlt, übersprungen`); return null; }
     const fm = Object.fromEntries(m[1].split('\n').filter((x) => x.includes(':')).map((x) => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).trim().replace(/^(["'])(.*)\1$/, '$2')]; }));
-    const [de, rest = ''] = m[2].split(/<!--\s*en\s*-->/); const [en, zh = ''] = rest.split(/<!--\s*zh\s*-->/);
-    const body = { de, en: en.trim() ? en : de, zh: zh.trim() ? zh : (en.trim() ? en : de) };
-    const title = { de: fm.title_de, en: fm.title_en || fm.title_de, zh: fm.title_zh || fm.title_en || fm.title_de };
+    const [de, rest = ''] = m[2].split(/<!--\s*en\s*-->/); const [en, rest2 = ''] = rest.split(/<!--\s*zh\s*-->/); const [zh, bo = ''] = rest2.split(/<!--\s*bo\s*-->/);
+    const body = { de, en: en.trim() ? en : de, zh: zh.trim() ? zh : (en.trim() ? en : de), bo: bo.trim() ? bo : (en.trim() ? en : de) };
+    const title = { de: fm.title_de, en: fm.title_en || fm.title_de, zh: fm.title_zh || fm.title_en || fm.title_de, bo: fm.title_bo || fm.title_en || fm.title_de };
     return { slug: file.replace(/\.md$/, ''), date: (fm.date || file).slice(0, 10), image: /^(null|~)?$/.test(fm.image || '') ? '' : fm.image, motif: fm.motif || 'rad', title, body };
   }).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : -1));
 
-  const search = { de: [], en: [], zh: [] }, urls = [];
+  const search = { de: [], en: [], zh: [], bo: [] }, urls = [];
 
   for (const L of LANGS) {
-    const t = (o) => (o == null ? '' : typeof o === 'string' ? o : o[L] || o.de || '');
+    const t = (o) => (o == null ? '' : typeof o === 'string' ? o : o[L] || (L === 'bo' && o.en) || o.de || '');
     const u = new Proxy({}, { get: (_, k) => (U[k] ? U[k][L] ?? '' : `?${String(k)}`) });
     const uiAll = Object.fromEntries(Object.entries(U).map(([k, v]) => [k, v[L] ?? ''])); uiAll._lang = L;
     const evL = EV.map((e) => ({ ...e, title: t(e.title), text: t(e.text), place: t(e.place), teacher: t(e.teacher), cost: t(e.cost) }));
     const LP = L === 'de' ? '' : L + '/';
-    const NAME = t(C.name);
+    const NAME = t(C.name), SUB = t(C.descriptor);
     const NAV = [['zentrum', ['zentrum', 'aktuelles', 'mitmachen', 'kontakt']], ['buddhismus', ['buddhismus', 'glossar']], ['praxis', ['praxis', 'butterlampen', 'mediathek']], ['programm', ['programm', 'feiertage']], ['besuch']];
     const label = (s) => u['nav_' + s];
     const field = (id, lab, o = {}) => `<div class="field${o.wide ? ' wide' : ''}"><label for="${id}">${lab}</label>${o.type === 'textarea' ? `<textarea id="${id}" name="${o.name || id}" rows="5"${o.req ? ' required' : ''}></textarea>` : o.type === 'select' ? `<select id="${id}" name="${o.name || id}">${o.options.map((x) => `<option>${esc(x)}</option>`).join('')}</select>` : `<input id="${id}" name="${o.name || id}" type="${o.type || 'text'}"${o.req ? ' required' : ''}${o.auto ? ` autocomplete="${o.auto}"` : ''}${o.max ? ` maxlength="${o.max}"` : ''}>`}</div>`;
@@ -77,19 +77,19 @@ function build() {
         return `<li class="has"><button class="top" type="button" aria-expanded="false"${cur ? ' data-current' : ''}>${label(top)}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button><ul>${subs.map((s) => `<li><a href="${link(s)}"${s === main ? ' aria-current="page"' : ''}>${label(s)}</a></li>`).join('')}</ul></li>`;
       }).join('');
       const soc = Object.entries(C.social).filter(([, v]) => v).map(([k, v]) => `<li><a href="${esc(v)}" rel="noopener me">${k[0].toUpperCase() + k.slice(1)}</a></li>`).join('');
-      const ld = !slug ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': ['BuddhistTemple', 'Organization'], name: NAME, address: { '@type': 'PostalAddress', streetAddress: C.address.street || undefined, postalCode: C.address.zip, addressLocality: C.address.city, addressCountry: 'DE' }, email: C.email || undefined, telephone: C.phone || undefined, url: SITE || undefined }).replace(/</g, '\\u003c')}</script>` : '';
+      const ld = !slug ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': ['BuddhistTemple', 'Organization'], name: NAME, alternateName: [SUB, C.nameTibetan], logo: SITE ? SITE + '/logo.webp' : undefined, address: { '@type': 'PostalAddress', streetAddress: C.address.street || undefined, postalCode: C.address.zip, addressLocality: C.address.city, addressCountry: 'DE' }, email: C.email || undefined, telephone: C.phone || undefined, url: SITE || undefined }).replace(/</g, '\\u003c')}</script>` : '';
       const data = { lang: L, root: R, base: link(''), ui: uiAll, email: C.email, endpoint: C.formEndpoint, bank: C.bank, map: C.map, name: NAME };
       const html = `<!doctype html>
 <html lang="${HTMLLANG[L]}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title ? `${title} | ${NAME}` : NAME)}</title>
+<title>${esc(title ? `${title} | ${NAME}` : `${NAME} | ${SUB}`)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title || NAME)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="${{ de: 'de_DE', en: 'en_GB', zh: 'zh_CN' }[L]}">${SITE && !is404 ? `
+<meta property="og:title" content="${esc(title || `${NAME} | ${SUB}`)}"><meta property="og:site_name" content="${esc(NAME)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">${L === 'bo' ? '' : `<meta property="og:locale" content="${{ de: 'de_DE', en: 'en_GB', zh: 'zh_CN' }[L]}">`}${SITE && !is404 ? `
 <meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${SITE}/${dir}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE}/${l === 'de' ? '' : l + '/'}${slug ? slug + '/' : ''}">`).join('')}` : ''}
 <meta name="theme-color" content="#6E1A23">
-<link rel="icon" href="${R}favicon.svg" type="image/svg+xml"><link rel="manifest" href="${R}manifest.webmanifest">
+<link rel="icon" href="${R}icon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="${R}icon-192.png"><link rel="manifest" href="${R}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${esc(NAME)}" href="${R}${LP}feed.xml">
 <link rel="preload" href="${R}assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}assets/css/fonts.css">${L === 'zh' ? `<link rel="stylesheet" href="${R}assets/css/fonts-zh.css">` : ''}<link rel="stylesheet" href="${R}assets/css/site.css">
@@ -100,10 +100,10 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 <body class="${cls}">
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site"><div class="bar">
-<a class="brand" href="${link('')}">${symbol('rad')}<span><b>${esc(NAME)}</b><i lang="bo">${C.nameTibetan}</i></span></a>
-<nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a></nav>
+<a class="brand" href="${link('')}"><img src="${R}logo.webp" width="68" height="68" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
+<nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a><div class="lang lang-m" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''}>${LNAME[l]}</a>`).join('')}</div></nav>
 <div class="tools">
-<div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中' }[l]}</a>`).join('')}</div>
+<div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中', bo: 'བོད' }[l]}</a>`).join('')}</div>
 <button type="button" class="ico" data-search aria-label="${u.search}"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button>
 <button type="button" class="ico" data-theme-toggle aria-label="${u.theme}"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></svg></button>
 <button type="button" class="ico burger" data-menu aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -112,15 +112,15 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 ${fill(body)}
 </main>
 <footer class="site">${frieze()}<div class="wrap foot">
-<div class="foot-lead"><p class="tib" lang="bo">བཀྲ་ཤིས་བདེ་ལེགས།</p><p>${u.dedication}</p></div>
-<div><h2>${u.footer_contact}</h2><p>${esc(NAME)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</p><p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : `${u.f_email}: ${u.soon}`}${C.phone ? `<br><a href="tel:${C.phone.replace(/[^+\d]/g, '')}">${esc(C.phone)}</a>` : ''}</p>${soc ? `<ul class="plain">${soc}</ul>` : ''}</div>
+<div class="foot-lead"><img src="${R}logo.webp" width="190" height="190" alt="${esc(NAME)}" loading="lazy"><p>${u.dedication}</p></div>
+<div><h2>${u.footer_contact}</h2><p>${esc(NAME)}<br>${esc(SUB)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</p><p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : `${u.f_email}: ${u.soon}`}${C.phone ? `<br><a href="tel:${C.phone.replace(/[^+\d]/g, '')}">${esc(C.phone)}</a>` : ''}</p>${soc ? `<ul class="plain">${soc}</ul>` : ''}</div>
 <nav aria-label="${u.menu}"><ul class="plain cols">${['zentrum', 'buddhismus', 'praxis', 'programm', 'feiertage', 'butterlampen', 'mediathek', 'glossar', 'aktuelles', 'besuch', 'mitmachen', 'spenden', 'kontakt'].map((s) => `<li><a href="${link(s)}">${label(s)}</a></li>`).join('')}</ul></nav>
 <div class="foot-end"><ul class="plain row"><li><a href="${link('impressum')}">${u.nav_impressum}</a></li><li><a href="${link('datenschutz')}">${u.nav_datenschutz}</a></li><li><a href="${R}${LP}feed.xml">RSS</a></li></ul><p>${u.credits}</p></div>
 </div></footer>
 <dialog id="search" aria-label="${u.search}"><form method="dialog"><div class="sbar"><input type="search" id="q" placeholder="${u.search_ph}" aria-label="${u.search}" autocomplete="off"><button class="btn line" value="x">${u.close}</button></div></form><ul id="hits"></ul></dialog>
 <dialog id="event" aria-labelledby="ev-title"><div class="ev-body"></div></dialog>
 </body></html>`;
-      write(is404 ? '404.html' : dir + 'index.html', html);
+      write(is404 ? '404.html' : dir + 'index.html', L === 'bo' ? html.replace(/།[:,] /g, '། ') : html);
       if (!is404) { urls.push(dir); if (!['impressum', 'datenschutz'].includes(slug)) search[L].push({ u: slug ? slug + '/' : '', t: title || NAME, x: desc }); }
     };
 
@@ -143,7 +143,7 @@ ${fill(body)}
     // ---- Startseite
     const h = T.home;
     page('', { desc: t(h.lead), cls: 'home', head: evJson + holyJson, body: `
-<section class="hero" data-hero>${scene()}<canvas id="flags" aria-hidden="true"></canvas><div class="wrap hero-txt"><p class="tib" lang="bo">བཀྲ་ཤིས་བདེ་ལེགས།</p><h1>${t(h.title)}</h1><p class="lead">${t(h.lead)}</p><p class="acts"><a class="btn gold" href="{{l:programm}}">${t(h.cta1)}</a><a class="btn glass" href="{{l:besuch}}">${t(h.cta2)}</a></p></div></section>
+<section class="hero" data-hero>${scene()}<canvas id="flags" aria-hidden="true"></canvas><div class="wrap hero-txt"><p class="tib" lang="bo">${C.nameTibetan}</p><h1>${t(h.title)}</h1><p class="lead">${t(h.lead)}</p><p class="acts"><a class="btn gold" href="{{l:programm}}">${t(h.cta1)}</a><a class="btn glass" href="{{l:besuch}}">${t(h.cta2)}</a></p></div></section>
 ${frieze()}
 <section class="facade"><div class="wrap">
 <div class="today" data-today></div>
@@ -157,11 +157,12 @@ ${frieze()}
     // ---- Zentrum
     const z = T.zentrum;
     const gloss = (name) => GL.find((g) => g.t.de === name);
-    std('zentrum', `<section><div class="wrap split"><h2>${t(z.why_h)}</h2><div class="prose">${z.why_p.map((p) => `<p>${t(p)}</p>`).join('')}</div></div></section>
-<section class="tint"><div class="wrap"><h2>${t(z.do_h)}</h2><ul class="four">${z.do.map((d) => `<li>${symbol(d.motif)}<h3>${t(d.t)}</h3><p>${t(d.d)}</p></li>`).join('')}</ul></div></section>
-<section><div class="wrap split"><h2>${t(z.trad_h)}</h2><div class="prose"><p>${t(C.tradition) ? esc(t(C.tradition)) : t(z.trad_p)}</p></div></div></section>
-<section class="tint"><div class="wrap"><h2>${t(z.teach_h)}</h2>${TEACH.length ? `<ul class="teachers">${TEACH.map((p) => `<li>${win(pic(p.image, t(p.name), 'lotus'))}<h3>${esc(t(p.name))}</h3><p class="role">${esc(t(p.role))}</p><p>${esc(t(p.bio))}</p></li>`).join('')}</ul>` : `<p class="measure">${t(z.teach_none)}</p><dl class="titles">${z.titles.map((n) => { const g = gloss(n); return `<div><dt>${t(g.t)} <span lang="bo" class="tib">${g.tib}</span></dt><dd>${t(g.d)}</dd></div>`; }).join('')}</dl>`}</div></section>
-<section><div class="wrap split"><h2>${t(z.room_h)}</h2><dl class="lines">${z.room.map((r) => `<div><dt>${t(r.t)}</dt><dd>${t(r.d)}</dd></div>`).join('')}</dl></div></section>`);
+    std('zentrum', `<section><div class="wrap split namebox"><img src="{{R}}logo.webp" width="420" height="420" alt="${esc(NAME)}"><div><p class="tib" lang="bo">${C.nameTibetan}</p><h2>${t(z.name_h)}</h2><p class="big">${t(z.name_p)}</p></div></div></section>
+<section class="tint"><div class="wrap split"><h2>${t(z.why_h)}</h2><div class="prose">${z.why_p.map((p) => `<p>${t(p)}</p>`).join('')}</div></div></section>
+<section><div class="wrap"><h2>${t(z.do_h)}</h2><ul class="four">${z.do.map((d) => `<li>${symbol(d.motif)}<h3>${t(d.t)}</h3><p>${t(d.d)}</p></li>`).join('')}</ul></div></section>
+<section class="tint"><div class="wrap split"><h2>${t(z.trad_h)}</h2><div class="prose"><p>${t(C.tradition) ? esc(t(C.tradition)) : t(z.trad_p)}</p></div></div></section>
+<section><div class="wrap"><h2>${t(z.teach_h)}</h2>${TEACH.length ? `<ul class="teachers">${TEACH.map((p) => `<li>${win(pic(p.image, t(p.name), 'lotus'))}<h3>${esc(t(p.name))}</h3><p class="role">${esc(t(p.role))}</p><p>${esc(t(p.bio))}</p></li>`).join('')}</ul>` : `<p class="measure">${t(z.teach_none)}</p><dl class="titles">${z.titles.map((n) => { const g = gloss(n); return `<div><dt>${t(g.t)} <span class="tib">${L === 'bo' ? g.t.en : g.tib}</span></dt><dd>${t(g.d)}</dd></div>`; }).join('')}</dl>`}</div></section>
+<section class="tint"><div class="wrap split"><h2>${t(z.room_h)}</h2><dl class="lines">${z.room.map((r) => `<div><dt>${t(r.t)}</dt><dd>${t(r.d)}</dd></div>`).join('')}</dl></div></section>`);
 
     // ---- Buddhismus
     const b = T.buddhismus;
@@ -169,7 +170,7 @@ ${frieze()}
     std('buddhismus', `<section><div class="wrap"><h2>${t(b.truth_h)}</h2><ol class="truths">${b.truths.map((x) => `<li><span class="tib" lang="bo">${x.tib}</span><h3>${t(x.t)}</h3><p>${t(x.d)}</p></li>`).join('')}</ol></div></section>
 <section class="deep"><div class="wrap split wheel8" data-path><svg viewBox="-10 -10 420 420" role="group" aria-label="${t(b.path_h)}"><circle cx="200" cy="200" r="150" class="rim"/>${b.path.map((_, i) => spoke(i)).join('')}<circle cx="200" cy="200" r="40" class="hub"/><path class="swirl" d="M200 200m0-22a11 11 0 0 1 0 22a11 11 0 0 0 0 22"/></svg><div><h2>${t(b.path_h)}</h2><p>${t(b.path_p)}</p><div class="path-out" aria-live="polite">${b.path.map((x, i) => `<div data-panel="${i}"${i ? ' hidden' : ''}><p class="grp">${t(x.g)}</p><h3>${t(x.t)}</h3><p>${t(x.d)}</p></div>`).join('')}</div></div></div></section>
 <section><div class="wrap split"><div><h2>${t(b.yana_h)}</h2><p>${t(b.yana_p)}</p></div><div class="yanas">${b.yanas.map((y) => `<div><h3>${t(y.t)}</h3><p>${t(y.d)}</p></div>`).join('')}</div></div></section>
-<section class="tint"><div class="wrap"><h2>${t(b.school_h)}</h2><p class="measure">${t(b.school_p)}</p><div class="tablewrap"><table class="schools"><tbody>${b.schools.map((s) => `<tr><th scope="row"><span class="tib" lang="bo">${s.tib}</span>${L === 'zh' ? s.zh : L === 'en' ? s.t.replace('ü', 'u') : s.t}</th><td class="when">${t(s.c)}</td><td>${t(s.d)}</td></tr>`).join('')}</tbody></table></div></div></section>
+<section class="tint"><div class="wrap"><h2>${t(b.school_h)}</h2><p class="measure">${t(b.school_p)}</p><div class="tablewrap"><table class="schools"><tbody>${b.schools.map((s) => `<tr><th scope="row"><span class="tib" lang="bo">${s.tib}</span>${L === 'bo' ? '' : L === 'zh' ? s.zh : L === 'en' ? s.t.replace('ü', 'u') : s.t}</th><td class="when">${t(s.c)}</td><td>${t(s.d)}</td></tr>`).join('')}</tbody></table></div></div></section>
 <section><div class="wrap"><h2>${t(b.sym_h)}</h2><p class="measure">${t(b.sym_p)}</p><ul class="eight">${b.symbols.map((s) => `<li>${symbol(s.m)}<strong>${t(s.t)}</strong><span>${t(s.d)}</span></li>`).join('')}</ul></div></section>`);
 
     // ---- Praxis
@@ -184,7 +185,7 @@ ${frieze()}
 <section class="tint"><div class="wrap split"><h2>${t(p.breath_h)}</h2><p class="big">${t(p.breath_p)}</p></div></section>
 <section id="mala"><div class="wrap split" data-mala><button type="button" class="mala" aria-label="${t(p.mala_next)}"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="168" class="string"/>${beads}<circle cx="200" cy="32" r="11" class="guru"/><path d="M200 21v-12M194 9h12l3 -12M200 9v-14M206 9l-9-12" class="tassel"/></svg><span class="mala-c"><output data-count>0</output><span lang="bo" class="tib" data-mtib>${p.mantras[0].tib}</span></span></button><div><h2>${t(p.mala_h)}</h2><p>${t(p.mala_p)}</p><p class="turns"><output data-rounds>0</output> ${t(p.mala_rounds)}</p><p><button class="btn line" type="button" data-reset>${t(p.mala_reset)}</button></p></div></div></section>
 <section class="tint"><div class="wrap"><h2>${t(p.mantra_h)}</h2><p class="measure">${t(p.mantra_p)}</p><ul class="mantras">${p.mantras.map((m, i) => `<li><p class="tib" lang="bo">${m.tib}</p><p class="ph">${m.ph}</p><p>${t(m.t)}</p><a href="#mala" class="btn line" data-mantra="${i}" data-tib="${m.tib}">${t(p.mantra_use)}</a></li>`).join('')}</ul></div></section>
-<section><div class="wrap"><h2>${t(p.prayer_h)}</h2><div class="prayers">${p.prayers.map((x, i) => `<details${i ? '' : ' open'}><summary>${t(x.t)}</summary><div class="prayer"><div>${x.tib.map((l, k) => `<p><span class="tib" lang="bo">${l}</span><span class="ph">${x.ph[k]}</span></p>`).join('')}</div><p class="tr">${t(x.tr)}</p></div></details>`).join('')}</div></div></section>`);
+<section><div class="wrap"><h2>${t(p.prayer_h)}</h2><div class="prayers">${p.prayers.map((x, i) => `<details${i ? '' : ' open'}><summary>${t(x.t)}</summary><div class="prayer"><div>${x.tib.map((l, k) => `<p><span class="tib" lang="bo">${l}</span><span class="ph">${x.ph[k]}</span></p>`).join('')}</div>${L === 'bo' ? '' : `<p class="tr">${t(x.tr)}</p>`}</div></details>`).join('')}</div></div></section>`);
 
     // ---- Programm
     const cats = ['meditation', 'lehre', 'ritual', 'kultur'];
@@ -202,8 +203,8 @@ ${frieze()}
     const longD = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
     const nextMonthly = (id) => holyDays(today, addDays(today, 62)).find((x) => x.id === id)?.date;
     const yearly = YEARLY.map(([id, m, d]) => ({ id, dates: nextDates(m, d) })).sort((a, b2) => (a.dates[0] < b2.dates[0] ? -1 : 1));
-    std('feiertage', `<section><div class="wrap"><h2>${t(fe.year_h)}</h2><ol class="feasts">${yearly.map(({ id, dates }) => `<li id="${id}"><div class="feast-d"><b>${fmt(dates[0], L, { day: 'numeric' }).replace(/\D/g, '')}</b><span>${fmt(dates[0], L, { month: 'long' })}<br>${dates[0].slice(0, 4)}</span></div><div><p class="tib" lang="bo">${H[id].tib}</p><h3>${t(H[id].title)}</h3><p>${t(H[id].text)}</p></div><div class="feast-w"><p>${t(H[id].when)}</p><p>${dates.slice(1).map((x) => fmt(x, L, { day: 'numeric', month: 'short', year: 'numeric' })).join('<br>')}</p></div></li>`).join('')}</ol></div></section>
-<section class="tint"><div class="wrap"><h2>${t(fe.month_h)}</h2><ul class="monthly">${MONTHLY.map(([id, d]) => `<li><span class="moon"><span class="tib" lang="bo">${tibDigits(d)}</span></span><div><h3>${t(H[id].title)}</h3><p class="when">${t(H[id].when)}. ${t(fe.next)}: <span data-next="${id}">${nextMonthly(id) ? fmt(nextMonthly(id), L, { day: 'numeric', month: 'long' }) : ''}</span></p><p>${t(H[id].text)}</p></div></li>`).join('')}</ul></div></section>`);
+    std('feiertage', `<section><div class="wrap"><h2>${t(fe.year_h)}</h2><ol class="feasts">${yearly.map(({ id, dates }) => `<li id="${id}"><div class="feast-d"><b>${dayNum(dates[0], L)}</b><span>${fmt(dates[0], L, { month: 'long' })}<br>${num(dates[0].slice(0, 4), L)}</span></div><div>${L === 'bo' ? '' : `<p class="tib" lang="bo">${H[id].tib}</p>`}<h3>${t(H[id].title)}</h3><p>${t(H[id].text)}</p></div><div class="feast-w"><p>${t(H[id].when)}</p><p>${dates.slice(1).map((x) => fmt(x, L, { day: 'numeric', month: 'short', year: 'numeric' })).join('<br>')}</p></div></li>`).join('')}</ol></div></section>
+<section class="tint"><div class="wrap"><h2>${t(fe.month_h)}</h2><ul class="monthly">${MONTHLY.map(([id, d]) => `<li><span class="moon"><span class="tib" lang="bo">${tibDigits(d)}</span></span><div><h3>${t(H[id].title)}</h3><p class="when">${t(H[id].when)}${L === 'bo' ? ' ' : '.'} ${t(fe.next)}: <span data-next="${id}">${nextMonthly(id) ? fmt(nextMonthly(id), L, { day: 'numeric', month: 'long' }) : ''}</span></p><p>${t(H[id].text)}</p></div></li>`).join('')}</ul></div></section>`);
 
     // ---- Butterlampen
     const bl = T.butterlampen;
@@ -220,7 +221,7 @@ ${frieze()}
 
     // ---- Glossar
     const gsort = [...GL].sort((a, c) => t(a.t).localeCompare(t(c.t), L === 'zh' ? 'zh' : L));
-    std('glossar', `<section><div class="wrap"><div class="field gfilter"><label for="gf">${t(T.glossar.filter)}</label><input id="gf" type="search" data-filter autocomplete="off"></div><dl class="gloss">${gsort.map((g) => `<div id="${esc(g.t.de.toLowerCase())}"><dt>${t(g.t)}<span class="tib" lang="bo">${g.tib}</span></dt><dd>${t(g.d)}</dd></div>`).join('')}</dl><p data-none hidden>${u.search_none}</p></div></section>`);
+    std('glossar', `<section><div class="wrap"><div class="field gfilter"><label for="gf">${t(T.glossar.filter)}</label><input id="gf" type="search" data-filter autocomplete="off"></div><dl class="gloss">${gsort.map((g) => `<div id="${esc(g.t.de.toLowerCase())}"><dt>${t(g.t)}${L === 'bo' ? `<span lang="en">${g.t.en}</span>` : `<span class="tib" lang="bo">${g.tib}</span>`}</dt><dd>${t(g.d)}</dd></div>`).join('')}</dl><p data-none hidden>${u.search_none}</p></div></section>`);
     for (const g of GL) search[L].push({ u: 'glossar/#' + g.t.de.toLowerCase(), t: t(g.t), x: t(g.d) });
 
     // ---- Aktuelles
@@ -249,10 +250,10 @@ ${frieze()}
 
     // ---- Kontakt
     const k = T.kontakt;
-    std('kontakt', `<section><div class="wrap split">${`<dl class="lines"><div><dt>${u.address}</dt><dd>${esc(NAME)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</dd></div><div><dt>${u.f_email}</dt><dd>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : u.soon}</dd></div><div><dt>${u.phone}</dt><dd>${C.phone ? esc(C.phone) : u.soon}</dd></div><div><dt>${u.hours}</dt><dd>${t(C.openingHours) ? esc(t(C.openingHours)) : u.soon}</dd></div></dl>`}${form('', field('phone', u.f_phone, { type: 'tel', auto: 'tel' }) + field('people', u.f_people, { type: 'number' }) + field('topic', u.f_topic, { type: 'select', options: k.topics.map(t), wide: 1 }) + field('msg', u.f_message, { type: 'textarea', req: 1, wide: 1, name: 'message' }))}</div></section>`, { head: evJson });
+    std('kontakt', `<section><div class="wrap split">${`<dl class="lines"><div><dt>${u.address}</dt><dd>${esc(NAME)}<br>${esc(SUB)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</dd></div><div><dt>${u.f_email}</dt><dd>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : u.soon}</dd></div><div><dt>${u.phone}</dt><dd>${C.phone ? esc(C.phone) : u.soon}</dd></div><div><dt>${u.hours}</dt><dd>${t(C.openingHours) ? esc(t(C.openingHours)) : u.soon}</dd></div></dl>`}${form('', field('phone', u.f_phone, { type: 'tel', auto: 'tel' }) + field('people', u.f_people, { type: 'number' }) + field('topic', u.f_topic, { type: 'select', options: k.topics.map(t), wide: 1 }) + field('msg', u.f_message, { type: 'textarea', req: 1, wide: 1, name: 'message' }))}</div></section>`, { head: evJson });
 
     // ---- Rechtliches
-    const onlyDe = { de: '', en: 'The binding version of this page is in German.', zh: '本页以德文版本为准。' }[L];
+    const onlyDe = { de: '', en: 'The binding version of this page is in German.', zh: '本页以德文版本为准。', bo: 'ཤོག་ངོས་འདི་འཇར་མན་སྐད་ཀྱི་མ་ཡིག་གཞིར་བཟུང་དགོས།' }[L];
     for (const s2 of ['impressum', 'datenschutz']) page(s2, { title: label(s2), desc: label(s2), body: `<article class="post"><div class="wrap"><h1>${label(s2)}</h1>${onlyDe ? `<p class="note">${onlyDe}</p>` : ''}<div class="prose" lang="de">${legal[s2](C)}</div></div></article>` });
     if (L === 'de') page('404', { title: t(T.notfound.title), desc: '', body: `<article class="post"><div class="wrap"><h1>${t(T.notfound.title)}</h1><p class="big">${t(T.notfound.lead)}</p><p><a class="btn" href="{{l:}}">${t(T.notfound.b)}</a></p><p>${LANGS.slice(1).map((l) => `<a lang="${HTMLLANG[l]}" href="${BASE}/${l}/">${T.notfound.title[l]}. ${T.notfound.b[l]}</a>`).join('<br>')}</p></div></article>` });
 
@@ -260,7 +261,7 @@ ${frieze()}
     const ie = (x) => String(x).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
     const dt = (d) => d.replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
     const fold = (l) => { const o = []; let cur = '', n = 0; for (const ch of l) { const c = Buffer.byteLength(ch); if (n + c > 73) { o.push(cur); cur = ' '; n = 1; } cur += ch; n += c; } o.push(cur); return o.join('\r\n'); };
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zentrum Thale//Kalender//DE', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${ie(NAME)}`, 'X-WR-TIMEZONE:Europe/Berlin', 'BEGIN:VTIMEZONE', 'TZID:Europe/Berlin', 'BEGIN:DAYLIGHT', 'DTSTART:19810329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'DTSTART:19961027T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'END:STANDARD', 'END:VTIMEZONE'];
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Samten Dropen Ling//Kalender//DE', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${ie(NAME)}`, 'X-WR-TIMEZONE:Europe/Berlin', 'BEGIN:VTIMEZONE', 'TZID:Europe/Berlin', 'BEGIN:DAYLIGHT', 'DTSTART:19810329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'DTSTART:19961027T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'END:STANDARD', 'END:VTIMEZONE'];
     for (const e of evL.filter((x) => !x.example)) {
       const tm = (d, h2) => `;TZID=Europe/Berlin:${dt(d)}T${(h2 || '00:00').replace(':', '')}00`;
       ics.push('BEGIN:VEVENT', `UID:${e.id}@zentrum-thale`, `DTSTAMP:${stamp}`, 'DTSTART' + tm(e.date, e.start), 'DTEND' + tm(e.endDate || e.date, e.end || e.start), ...(e.repeat ? [`RRULE:FREQ=WEEKLY;INTERVAL=${e.repeat === 'biweekly' ? 2 : 1}${e.until ? `;UNTIL=${dt(e.until)}T225959Z` : ''}`] : []), ...(e.except || []).map((x) => 'EXDATE' + tm(x, e.start)), `SUMMARY:${ie(e.title)}`, `DESCRIPTION:${ie(e.text)}`, `LOCATION:${ie([e.place, C.address.street, C.address.zip + ' ' + C.address.city].filter(Boolean).join(', '))}`, 'END:VEVENT');
@@ -273,7 +274,7 @@ ${frieze()}
     for (const [id, m] of Object.entries(H)) search[L].push({ u: `feiertage/${YEARLY.some((y) => y[0] === id) ? '#' + id : ''}`, t: t(m.title), x: t(m.text) });
     write(LP + 'search.json', JSON.stringify(search[L]));
   }
-  write('manifest.webmanifest', JSON.stringify({ name: C.name.de, short_name: 'Zentrum Thale', start_url: './', display: 'standalone', background_color: '#FBFBF9', theme_color: '#6E1A23', icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
+  write('manifest.webmanifest', JSON.stringify({ name: `${C.name.de}, ${C.descriptor.de}`, short_name: C.name.de, start_url: './', display: 'standalone', background_color: '#FBFBF9', theme_color: '#6E1A23', icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));
   if (SITE) write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((x) => `<url><loc>${SITE}/${x}</loc></url>`).join('')}</urlset>`);
   write('robots.txt', `User-agent: *\nAllow: /\n${SITE ? `Sitemap: ${SITE}/sitemap.xml\n` : ''}`);
 

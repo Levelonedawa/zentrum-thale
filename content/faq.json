@@ -1,10 +1,34 @@
 [
-{"q":{"de":"Muss ich Buddhistin oder Buddhist sein?","en":"Do I have to be a Buddhist?","zh":"必须是佛教徒才能来吗？"},"a":{"de":"Nein. Kommen Sie, wie Sie sind. Niemand wird bekehrt, und Sie können jederzeit einfach zuhören.","en":"No. Come as you are. Nobody will try to convert you, and you can always simply listen.","zh":"不必。怎样来都可以，没有人会劝你信教，只是听听也很好。"}},
-{"q":{"de":"Ich habe noch nie meditiert. Wo fange ich an?","en":"I have never meditated. Where do I start?","zh":"我从没禅修过，从哪里开始？"},"a":{"de":"Mit einem offenen Abend mit Anleitung. Zu Hause können Sie auf der Seite „Praxis“ mit fünf Minuten und dem Meditationstimer beginnen.","en":"With an open evening with guidance. At home you can start with five minutes and the meditation timer on the Practice page.","zh":"可以先参加有引导的开放共修。在家的话，用“修持”页面的计时器从五分钟开始。"}},
-{"q":{"de":"Was ziehe ich an?","en":"What should I wear?","zh":"穿什么合适？"},"a":{"de":"Etwas Bequemes, das Schultern und Knie bedeckt. Die Schuhe bleiben vor dem Schreinraum, warme Socken helfen.","en":"Something comfortable that covers shoulders and knees. Shoes stay outside the shrine room, and warm socks help.","zh":"舒适、遮住肩膀和膝盖的衣服。进佛堂要脱鞋，建议带双暖和的袜子。"}},
-{"q":{"de":"Ich kann nicht auf dem Boden sitzen.","en":"I cannot sit on the floor.","zh":"我没法坐在地上。"},"a":{"de":"Dann nehmen Sie einen Stuhl. Entscheidend ist ein gerader, entspannter Rücken, nicht die Beinhaltung.","en":"Then take a chair. What matters is a straight, relaxed back, not the position of your legs.","zh":"坐椅子就好。重要的是背部挺直放松，不在于腿怎么放。"}},
-{"q":{"de":"Was kostet die Teilnahme?","en":"What does it cost to take part?","zh":"参加要花钱吗？"},"a":{"de":"Das steht bei jedem Termin im Programm. Wenn Geld ein Hindernis ist, sprechen Sie uns bitte an.","en":"This is stated with each date in the programme. If money is an obstacle, please talk to us.","zh":"每个活动都会写明。如果费用有困难，请直接告诉我们。"}},
-{"q":{"de":"Kann ich Kinder mitbringen?","en":"Can I bring children?","zh":"可以带孩子吗？"},"a":{"de":"Zu Festtagen und Begegnungen sehr gern. Für stille Meditationen fragen Sie bitte vorher kurz nach.","en":"To festivals and gatherings, very gladly. For silent meditation, please ask us beforehand.","zh":"节日和交流活动非常欢迎。静坐共修请事先问一下。"}},
-{"q":{"de":"Darf ich fotografieren?","en":"May I take photographs?","zh":"可以拍照吗？"},"a":{"de":"Draußen ja. Im Schreinraum und während Belehrungen bitte nur nach Rücksprache, und Menschen nur mit deren Einverständnis.","en":"Outside, yes. In the shrine room and during teachings please ask first, and photograph people only with their consent.","zh":"室外可以。佛堂内和开示期间请先询问，拍人要征得本人同意。"}},
-{"q":{"de":"In welcher Sprache finden die Veranstaltungen statt?","en":"What language are events held in?","zh":"活动用什么语言？"},"a":{"de":"In der Regel auf Deutsch. Spricht eine Lehrerin oder ein Lehrer Tibetisch, bemühen wir uns um Übersetzung. Fragen beantworten wir auch auf Englisch und Chinesisch.","en":"Usually in German. When a teacher speaks Tibetan we do our best to provide translation. We also answer questions in English and Chinese.","zh":"一般用德语。老师讲藏语时，我们会尽量安排翻译。也可以用英语和中文向我们提问。"}}
+  {
+    "q": { "de": "Muss ich Buddhistin oder Buddhist sein?", "en": "Do I have to be a Buddhist?", "zh": "必须是佛教徒才能来吗？", "bo": "ནང་པ་ཡིན་དགོས་སམ།" },
+    "a": { "de": "Nein. Kommen Sie, wie Sie sind. Niemand wird bekehrt, und Sie können jederzeit einfach zuhören.", "en": "No. Come as you are. Nobody will try to convert you, and you can always simply listen.", "zh": "不必。怎样来都可以，没有人会劝你信教，只是听听也很好。", "bo": "མི་དགོས། ཇི་ལྟར་ཡིན་པ་ལྟར་ཕེབས་རོགས། སུས་ཀྱང་ཆོས་ལུགས་བསྒྱུར་དགོས་ཟེར་མི་ཡོང་། ཉན་ཙམ་བྱས་ནའང་འགྲིག" }
+  },
+  {
+    "q": { "de": "Ich habe noch nie meditiert. Wo fange ich an?", "en": "I have never meditated. Where do I start?", "zh": "我从没禅修过，从哪里开始？", "bo": "ངས་སྒོམ་བརྒྱབ་མྱོང་མེད། གང་ནས་འགོ་འཛུགས་དགོས།" },
+    "a": { "de": "Mit einem offenen Abend mit Anleitung. Zu Hause können Sie auf der Seite „Praxis“ mit fünf Minuten und dem Meditationstimer beginnen.", "en": "With an open evening with guidance. At home you can start with five minutes and the meditation timer on the Practice page.", "zh": "可以先参加有引导的开放共修。在家的话，用“修持”页面的计时器从五分钟开始。", "bo": "ལམ་སྟོན་ཡོད་པའི་དགོང་མོའི་སྒོམ་ལ་ཕེབས་རོགས། ཁྱིམ་དུ་ ༼ཉམས་ལེན།༽ ཤོག་ངོས་ཀྱི་དུས་ཚོད་འཁོར་ལོས་སྐར་མ་ལྔ་ནས་འགོ་འཛུགས་ཆོག" }
+  },
+  {
+    "q": { "de": "Was ziehe ich an?", "en": "What should I wear?", "zh": "穿什么合适？", "bo": "གྱོན་ཆས་ཅི་གྱོན་དགོས།" },
+    "a": { "de": "Etwas Bequemes, das Schultern und Knie bedeckt. Die Schuhe bleiben vor dem Schreinraum, warme Socken helfen.", "en": "Something comfortable that covers shoulders and knees. Shoes stay outside the shrine room, and warm socks help.", "zh": "舒适、遮住肩膀和膝盖的衣服。进佛堂要脱鞋，建议带双暖和的袜子。", "bo": "དཔུང་པ་དང་པུས་མོ་ཁེབས་པའི་གྱོན་ཆས་བདེ་པོ། མཆོད་ཁང་ནང་ལྷམ་ཕུད་དགོས་པས་ཨོ་མོ་སུ་དྲོན་མོ་ཡོད་ན་ལེགས།" }
+  },
+  {
+    "q": { "de": "Ich kann nicht auf dem Boden sitzen.", "en": "I cannot sit on the floor.", "zh": "我没法坐在地上。", "bo": "ང་ས་ལ་སྡོད་མི་ཐུབ།" },
+    "a": { "de": "Dann nehmen Sie einen Stuhl. Entscheidend ist ein gerader, entspannter Rücken, nicht die Beinhaltung.", "en": "Then take a chair. What matters is a straight, relaxed back, not the position of your legs.", "zh": "坐椅子就好。重要的是背部挺直放松，不在于腿怎么放。", "bo": "རྐུབ་ཀྱག་ཐོག་བཞུགས་རོགས། གཙོ་བོ་ནི་སྒལ་ཚིགས་དྲང་པོ་དང་ལྷོད་པོ་ཡིན། རྐང་པའི་འཇོག་སྟངས་མིན།" }
+  },
+  {
+    "q": { "de": "Was kostet die Teilnahme?", "en": "What does it cost to take part?", "zh": "参加要花钱吗？", "bo": "རིན་པ་ག་ཚོད་དགོས།" },
+    "a": { "de": "Das steht bei jedem Termin im Programm. Wenn Geld ein Hindernis ist, sprechen Sie uns bitte an.", "en": "This is stated with each date in the programme. If money is an obstacle, please talk to us.", "zh": "每个活动都会写明。如果费用有困难，请直接告诉我们。", "bo": "ལས་རིམ་རེ་རེར་བྲིས་ཡོད། དངུལ་གྱི་དཀའ་ངལ་ཡོད་ན་ང་ཚོར་གསུངས་རོགས།" }
+  },
+  {
+    "q": { "de": "Kann ich Kinder mitbringen?", "en": "Can I bring children?", "zh": "可以带孩子吗？", "bo": "ཕྲུ་གུ་ཁྲིད་ཆོག་གམ།" },
+    "a": { "de": "Zu Festtagen und Begegnungen sehr gern. Für stille Meditationen fragen Sie bitte vorher kurz nach.", "en": "To festivals and gatherings, very gladly. For silent meditation, please ask us beforehand.", "zh": "节日和交流活动非常欢迎。静坐共修请事先问一下。", "bo": "དུས་ཆེན་དང་འཛོམས་འདུ་ལ་དགའ་བསུ་ཞུ། སྨྲ་བཅད་སྒོམ་གྱི་སྐབས་སྔོན་ལ་བཀའ་འདྲི་གནང་རོགས།" }
+  },
+  {
+    "q": { "de": "Darf ich fotografieren?", "en": "May I take photographs?", "zh": "可以拍照吗？", "bo": "པར་རྒྱག་ཆོག་གམ།" },
+    "a": { "de": "Draußen ja. Im Schreinraum und während Belehrungen bitte nur nach Rücksprache, und Menschen nur mit deren Einverständnis.", "en": "Outside, yes. In the shrine room and during teachings please ask first, and photograph people only with their consent.", "zh": "室外可以。佛堂内和开示期间请先询问，拍人要征得本人同意。", "bo": "ཕྱི་ལ་ཆོག མཆོད་ཁང་ནང་དང་ཆོས་འཆད་སྐབས་སྔོན་ལ་འདྲི་རོགས། མི་ལ་པར་རྒྱག་དུས་ཁོང་ཚོའི་ཆོག་མཆན་དགོས།" }
+  },
+  {
+    "q": { "de": "In welcher Sprache finden die Veranstaltungen statt?", "en": "What language are events held in?", "zh": "活动用什么语言？", "bo": "སྐད་ཡིག་གང་བེད་སྤྱོད་བྱེད།" },
+    "a": { "de": "In der Regel auf Deutsch. Spricht eine Lehrerin oder ein Lehrer Tibetisch, bemühen wir uns um Übersetzung. Fragen beantworten wir auch auf Englisch und Chinesisch.", "en": "Usually in German. When a teacher speaks Tibetan we do our best to provide translation. We also answer questions in English and Chinese.", "zh": "一般用德语。老师讲藏语时，我们会尽量安排翻译。也可以用英语和中文向我们提问。", "bo": "ཕལ་ཆེར་འཇར་མན་སྐད། དགེ་རྒན་གྱིས་བོད་སྐད་གསུངས་ན་སྐད་སྒྱུར་ཡོང་བར་འབད་བརྩོན་ཞུ་རྒྱུ། དབྱིན་སྐད་དང་རྒྱ་སྐད་ཐོག་ནའང་དྲི་བར་ལན་འདེབས་ཞུ་གི་ཡོད།" }
+  }
 ]

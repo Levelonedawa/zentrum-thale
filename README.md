@@ -1,6 +1,8 @@
-# 塔勒藏传佛教中心网站
+# Samten Dropen Ling 网站
 
-三种语言（德语、英语、中文），54 个页面，没有任何依赖。改完 `content/` 里的文件并推送到 GitHub，网站约一两分钟后自动更新。
+Tibetisch-Buddhistisches Zentrum Thale · 塔勒藏传佛教中心 · བསམ་གཏན་འགྲོ་ཕན་གླིང་།
+
+四种语言（德语、英语、中文、藏语），72 个页面，没有任何依赖。改完 `content/` 里的文件并推送到 GitHub，网站约一两分钟后自动更新。
 
 ## 第一次上线
 
@@ -39,11 +41,12 @@ Impressum 和 Datenschutz 是模板，黄色标记处要填写，发布前请找
 
 | 想改什么 | 文件 |
 |---|---|
-| 名称、地址、银行、社交媒体 | `content/site.json` |
+| 名称（`name`）、副标题（`descriptor`）、地址、银行、社交媒体 | `content/site.json` |
 | 活动 | `content/events.json` |
 | 新闻 | `content/news/日期-标题.md`（复制一篇旧的来改） |
 | 老师 | `content/teachers.json` |
 | 照片 | 图片放 `static/images/`，在 `content/gallery.json` 的 `image` 写 `images/文件名.jpg` |
+| Logo | `static/logo.webp`，小图标 `static/icon-*.png` |
 | 视频、音频、PDF | `content/media.json` |
 | 页面文字 | `content/pages.json` |
 | 按钮和菜单文字 | `content/ui.json` |
@@ -53,15 +56,15 @@ Impressum 和 Datenschutz 是模板，黄色标记处要填写，发布前请找
 
 老师格式：
 ```json
-[{ "image": "images/lama.jpg", "name": "Lama …", "role": {"de": "", "en": "", "zh": ""}, "bio": {"de": "", "en": "", "zh": ""} }]
+[{ "image": "images/lama.jpg", "name": "Lama …", "role": {"de": "", "en": "", "zh": "", "bo": ""}, "bio": {"de": "", "en": "", "zh": "", "bo": ""} }]
 ```
 
 影音格式：
 ```json
 [
-  { "type": "video", "youtubeId": "YouTube视频ID", "date": "2027-02-07", "title": {"de": "", "en": "", "zh": ""} },
-  { "type": "audio", "file": "audio/losar.mp3", "date": "2027-02-07", "title": {"de": "", "en": "", "zh": ""} },
-  { "type": "pdf", "file": "downloads/tara.pdf", "title": {"de": "", "en": "", "zh": ""} }
+  { "type": "video", "youtubeId": "YouTube视频ID", "date": "2027-02-07", "title": {"de": "", "en": "", "zh": "", "bo": ""} },
+  { "type": "audio", "file": "audio/losar.mp3", "date": "2027-02-07", "title": {"de": "", "en": "", "zh": "", "bo": ""} },
+  { "type": "pdf", "file": "downloads/tara.pdf", "title": {"de": "", "en": "", "zh": "", "bo": ""} }
 ]
 ```
 
@@ -78,3 +81,7 @@ Impressum 和 Datenschutz 是模板，黄色标记处要填写，发布前请找
 ## 藏历
 
 `src/js/tibcal.js` 按浦派历法计算，任何年份都能用，不需要每年更新。已和公开的 2027 年藏历对照 102 个日期，全部一致。
+
+## 语言
+
+每段文字都有 `de`、`en`、`zh`、`bo` 四个字段。藏语留空时显示英语。新闻文件里依次用 `<!-- en -->`、`<!-- zh -->`、`<!-- bo -->` 分开。

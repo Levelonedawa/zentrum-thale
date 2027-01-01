@@ -1,5 +1,5 @@
 import { holyDays, toTibetan, tibDigits, expandEvents } from './tibcal.js';
-import { esc, eventRow, fmt, berlinToday, addDays, tibDateText, timeText } from './events.js';
+import { esc, num, eventRow, fmt, berlinToday, addDays, tibDateText, timeText } from './events.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const S = JSON.parse($('#site-data').textContent), ui = S.ui, lang = S.lang;
@@ -55,7 +55,7 @@ const EV = json('events-data'), HOLY = json('holy-data'), today = berlinToday();
 const evDlg = $('#event');
 function icsFor(e) {
   const d = (x) => x.replace(/-/g, ''), t = (x) => (x || '00:00').replace(':', '') + '00', c = (x) => String(x).replace(/([\\,;])/g, '\\$1');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zentrum Thale//DE', 'BEGIN:VEVENT', `UID:${e.id}-${e.date}@zentrum-thale`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${d(e.date)}T${t(e.start)}`, `DTEND:${d(e.endDate || e.date)}T${t(e.end || e.start)}`, `SUMMARY:${c(e.title)}`, `DESCRIPTION:${c(e.text)}`, `LOCATION:${c(S.name)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Samten Dropen Ling//DE', 'BEGIN:VEVENT', `UID:${e.id}-${e.date}@zentrum-thale`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${d(e.date)}T${t(e.start)}`, `DTEND:${d(e.endDate || e.date)}T${t(e.end || e.start)}`, `SUMMARY:${c(e.title)}`, `DESCRIPTION:${c(e.text)}`, `LOCATION:${c(S.name)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 function openEvent(id, date) {
   const base = EV?.find((x) => x.id === id); if (!base) return;
@@ -74,11 +74,11 @@ addEventListener('hashchange', hashEvent);
 const up = $('[data-upcoming]');
 if (up && EV) { const seen = new Set(), l = expandEvents(EV, today, addDays(today, 200)).filter((e) => !seen.has(e.id) && seen.add(e.id)).slice(0, +up.dataset.upcoming); up.innerHTML = l.map((e) => eventRow(e, lang, ui)).join('') || `<li>${ui.no_events}</li>`; }
 
-const inDays = (d) => { const n = Math.round((new Date(d) - new Date(today)) / 864e5); return n === 0 ? ui.is_today : n === 1 ? ui.tomorrow : ui.in_days.replace('{n}', n); };
+const inDays = (d) => { const n = Math.round((new Date(d) - new Date(today)) / 864e5); return n === 0 ? ui.is_today : n === 1 ? ui.tomorrow : ui.in_days.replace('{n}', num(n, lang)); };
 const td = $('[data-today]');
 if (td) {
   const t = toTibetan(today), hs = holyDays(today, addDays(today, 400)), next = hs[0], big = hs.find((h) => h.major && h !== next);
-  const line = (h) => `<p><strong>${esc(HOLY[h.id].t)}</strong>${fmt(h.date, lang, { weekday: 'long', day: 'numeric', month: 'long' })}, ${inDays(h.date)}</p>`;
+  const line = (h) => `<p><strong>${esc(HOLY[h.id].t)}</strong>${fmt(h.date, lang, { weekday: 'long', day: 'numeric', month: 'long' })}${lang === 'bo' ? ' ' : ', '}${inDays(h.date)}</p>`;
   td.innerHTML = `<div class="num" lang="bo" aria-hidden="true">${tibDigits(t.day)}</div><p><strong>${fmt(today, lang, { weekday: 'long', day: 'numeric', month: 'long' })}</strong>${tibDateText(t, ui)}</p><div class="nextf">${line(next)}${big ? line(big) : ''}</div>`;
 }
 $$('[data-next]').forEach((n) => { const h = holyDays(today, addDays(today, 62)).find((x) => x.id === n.dataset.next); if (h) n.textContent = `${fmt(h.date, lang, { day: 'numeric', month: 'long' })} (${inDays(h.date)})`; });
@@ -92,7 +92,7 @@ if (cal) {
   const on = (l, d) => l.filter((e) => e.date <= d && (e.endDate || e.date) >= d);
   function drawDay() {
     const hs = holyDays(sel, sel), l = on(expandEvents(evs(), sel, sel).concat(), sel);
-    day.innerHTML = `<h3>${fmt(sel, lang, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><p class="tibd">${tibDateText(toTibetan(sel), ui)}</p>${hs.map((h) => `<div class="holy${h.major ? ' major' : ''}"><strong>${esc(HOLY[h.id].t)}</strong> <span class="tib" lang="bo">${HOLY[h.id].tib}</span><br>${esc(HOLY[h.id].x)}</div>`).join('')}${l.length ? `<ul class="evs">${l.map((e) => eventRow(e, lang, ui)).join('')}</ul>` : ''}`;
+    day.innerHTML = `<h3>${fmt(sel, lang, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><p class="tibd">${tibDateText(toTibetan(sel), ui)}</p>${hs.map((h) => `<div class="holy${h.major ? ' major' : ''}"><strong>${esc(HOLY[h.id].t)}</strong> <span class="tib" lang="bo">${lang === 'bo' ? '' : HOLY[h.id].tib}</span><br>${esc(HOLY[h.id].x)}</div>`).join('')}${l.length ? `<ul class="evs">${l.map((e) => eventRow(e, lang, ui)).join('')}</ul>` : ''}`;
   }
   function draw() {
     const [y, m] = ym.split('-').map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate(), first = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;

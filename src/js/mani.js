@@ -3,7 +3,7 @@ export default function (store, lang) {
   let x = 0, v = 0, drag = null, turns = store.get('mani', 0), acc = 0, id = 0, per = [];
   // Abstand zwischen zwei Mantras messen, damit das Band nahtlos läuft
   const measure = () => (per = bands.map((b, i) => b.scrollWidth / [12, 8, 12][i]));
-  const show = () => { out.textContent = turns.toLocaleString(lang); w.setAttribute('aria-valuenow', turns); };
+  const show = () => { out.textContent = turns.toLocaleString(lang === 'bo' ? 'en' : lang); w.setAttribute('aria-valuenow', turns); };
   const paint = () => bands.forEach((b, i) => { const p = per[i] || 1; b.style.transform = `translateX(${-(((x * [1, 1, 1][i]) % p) + p) % p}px)`; });
   const move = (d) => { x += d; acc += d; const round = drum.clientWidth * 2.2; while (acc >= round) { acc -= round; turns++; show(); store.set('mani', turns); } if (acc < 0) acc = 0; paint(); };
   const loop = () => { if (drag == null) { move(v); v *= 0.988; } id = Math.abs(v) > 0.05 || drag != null ? requestAnimationFrame(loop) : 0; };

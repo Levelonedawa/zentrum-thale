@@ -1,13 +1,68 @@
 {
-"losar":{"tib":"ལོ་གསར།","when":{"de":"1. Tag des 1. Monats","en":"Day 1 of month 1","zh":"藏历一月初一"},"title":{"de":"Losar","en":"Losar","zh":"洛萨（藏历新年）"},"text":{"de":"Das tibetische Neujahr. Das Haus wird geputzt, neue Gebetsfahnen werden aufgehängt, und man wünscht sich Tashi Delek.","en":"Tibetan New Year. Homes are cleaned, new prayer flags go up, and people wish each other Tashi Delek.","zh":"藏历新年。打扫屋子，挂上新经幡，互道扎西德勒。"}},
-"chotrul":{"tib":"ཆོ་འཕྲུལ་དུས་ཆེན།","when":{"de":"15. Tag des 1. Monats","en":"Day 15 of month 1","zh":"藏历一月十五"},"title":{"de":"Chotrul Düchen","en":"Chotrul Düchen","zh":"神变节"},"text":{"de":"Der Tag der Wundertaten. In den ersten fünfzehn Tagen des Jahres soll der Buddha täglich ein Wunder gezeigt haben, um das Vertrauen seiner Schüler zu stärken.","en":"The Day of Miracles. During the first fifteen days of the year the Buddha is said to have shown a miracle each day to strengthen his students’ confidence.","zh":"传说佛陀在新年头十五天每天示现神变，以增长弟子的信心。各地寺院此日供酥油花灯。"}},
-"sagadawa":{"tib":"ས་ག་ཟླ་བའི་དུས་ཆེན།","when":{"de":"15. Tag des 4. Monats","en":"Day 15 of month 4","zh":"藏历四月十五"},"title":{"de":"Saga Dawa Düchen","en":"Saga Dawa Düchen","zh":"萨嘎达瓦节"},"text":{"de":"Der höchste Festtag: Geburt, Erwachen und Parinirvana des Buddha. Viele verzichten den ganzen Monat auf Fleisch.","en":"The holiest day: the Buddha’s birth, awakening and parinirvana. Many people avoid meat for the whole month.","zh":"纪念佛陀诞生、成道与涅槃，是最殊胜的节日。许多人整个月吃素。"}},
-"chokhor":{"tib":"ཆོས་འཁོར་དུས་ཆེན།","when":{"de":"4. Tag des 6. Monats","en":"Day 4 of month 6","zh":"藏历六月初四"},"title":{"de":"Chökhor Düchen","en":"Chökhor Düchen","zh":"初转法轮节"},"text":{"de":"Der Buddha lehrte in Sarnath zum ersten Mal und erklärte die Vier Edlen Wahrheiten.","en":"The Buddha taught for the first time at Sarnath and explained the Four Noble Truths.","zh":"佛陀在鹿野苑第一次说法，讲四圣谛。"}},
-"lhabab":{"tib":"ལྷ་བབས་དུས་ཆེན།","when":{"de":"22. Tag des 9. Monats","en":"Day 22 of month 9","zh":"藏历九月廿二"},"title":{"de":"Lhabab Düchen","en":"Lhabab Düchen","zh":"天降节"},"text":{"de":"Der Abstieg des Buddha aus dem Himmel der Dreiunddreißig, wo er seine Mutter gelehrt hatte.","en":"The Buddha’s descent from the Heaven of the Thirty-Three, where he had taught his mother.","zh":"佛陀在三十三天为母亲说法后，重返人间。"}},
-"ngamcho":{"tib":"དགའ་ལྡན་ལྔ་མཆོད།","when":{"de":"25. Tag des 10. Monats","en":"Day 25 of month 10","zh":"藏历十月廿五"},"title":{"de":"Ganden Ngamchö","en":"Ganden Ngamchö","zh":"燃灯节"},"text":{"de":"Todestag von Je Tsongkhapa. Am Abend stehen Lichter auf Dächern und Fensterbänken.","en":"The anniversary of Je Tsongkhapa’s passing. In the evening, lights stand on roofs and window sills.","zh":"宗喀巴大师圆寂纪念日。入夜后，屋顶和窗台点满灯火。"}},
-"medizin":{"tib":"སྨན་བླ།","title":{"de":"Medizinbuddha-Tag","en":"Medicine Buddha day","zh":"药师佛日"},"when":{"de":"jeder 8. Tag","en":"every 8th day","zh":"每月初八"},"text":{"de":"Praxis für Kranke und für alle, die sie pflegen. Auch Tara wird an diesem Tag verehrt.","en":"Practice for the sick and for those who care for them. Tara is also honoured on this day.","zh":"为病人和照顾他们的人修持，此日也修度母。"}},
-"guru":{"tib":"ཚེས་བཅུ།","title":{"de":"Guru-Rinpoche-Tag","en":"Guru Rinpoche day","zh":"莲师荟供日"},"when":{"de":"jeder 10. Tag","en":"every 10th day","zh":"每月初十"},"text":{"de":"Tsechu, der zehnte Tag. Man gedenkt Padmasambhavas und bringt ein Tsok, ein gemeinsames Festopfer, dar.","en":"Tsechu, the tenth day. Padmasambhava is remembered with a tsok, a shared feast offering.","zh":"“次久”即初十，忆念莲花生大士，共修荟供。"}},
-"vollmond":{"tib":"ཉ་གང་།","title":{"de":"Vollmondtag","en":"Full moon day","zh":"满月日"},"when":{"de":"jeder 15. Tag","en":"every 15th day","zh":"每月十五"},"text":{"de":"Tag des Buddha Amitabha. Viele nehmen für einen Tag die acht Mahayana-Gelübde.","en":"Day of Buddha Amitabha. Many take the eight Mahayana precepts for one day.","zh":"阿弥陀佛日。许多人受持一日大乘八关斋戒。"}},
-"dakini":{"tib":"མཁའ་འགྲོའི་དུས་ཆེན།","title":{"de":"Dakini-Tag","en":"Dakini day","zh":"空行母荟供日"},"when":{"de":"jeder 25. Tag","en":"every 25th day","zh":"每月廿五"},"text":{"de":"Tsok zu Ehren der Dakinis, der weiblichen Verkörperungen von Weisheit.","en":"Tsok in honour of the dakinis, the female embodiments of wisdom.","zh":"向空行母，即智慧的女性化现，献上荟供。"}},
-"neumond":{"tib":"གནམ་གང་།","title":{"de":"Neumondtag","en":"New moon day","zh":"新月日"},"when":{"de":"jeder 30. Tag","en":"every 30th day","zh":"每月三十"},"text":{"de":"Tag des Buddha Shakyamuni. In Klöstern erneuern Mönche und Nonnen ihre Gelübde (Sojong).","en":"Day of Buddha Shakyamuni. In monasteries, monks and nuns renew their vows (sojong).","zh":"释迦牟尼佛日。寺院僧尼此日诵戒（布萨）。"}}
+  "losar": {
+    "tib": "ལོ་གསར།",
+    "when": { "de": "1. Tag des 1. Monats", "en": "Day 1 of month 1", "zh": "藏历一月初一", "bo": "བོད་ཟླ་༡ ཚེས་༡" },
+    "title": { "de": "Losar", "en": "Losar", "zh": "洛萨（藏历新年）", "bo": "ལོ་གསར།" },
+    "text": { "de": "Das tibetische Neujahr. Das Haus wird geputzt, neue Gebetsfahnen werden aufgehängt, und man wünscht sich Tashi Delek.", "en": "Tibetan New Year. Homes are cleaned, new prayer flags go up, and people wish each other Tashi Delek.", "zh": "藏历新年。打扫屋子，挂上新经幡，互道扎西德勒。", "bo": "ཁྱིམ་གཙང་མ་བཟོས་ནས་དར་ལྕོག་གསར་པ་འཛུགས་ཤིང་། ཕན་ཚུན་ལ་བཀྲ་ཤིས་བདེ་ལེགས་ཞུ།" }
+  },
+  "chotrul": {
+    "tib": "ཆོ་འཕྲུལ་དུས་ཆེན།",
+    "when": { "de": "15. Tag des 1. Monats", "en": "Day 15 of month 1", "zh": "藏历一月十五", "bo": "བོད་ཟླ་༡ ཚེས་༡༥" },
+    "title": { "de": "Chotrul Düchen", "en": "Chotrul Düchen", "zh": "神变节", "bo": "ཆོ་འཕྲུལ་དུས་ཆེན།" },
+    "text": { "de": "Der Tag der Wundertaten. In den ersten fünfzehn Tagen des Jahres soll der Buddha täglich ein Wunder gezeigt haben, um das Vertrauen seiner Schüler zu stärken.", "en": "The Day of Miracles. During the first fifteen days of the year the Buddha is said to have shown a miracle each day to strengthen his students’ confidence.", "zh": "传说佛陀在新年头十五天每天示现神变，以增长弟子的信心。各地寺院此日供酥油花灯。", "bo": "ལོའི་ཉིན་བཅོ་ལྔའི་རིང་སངས་རྒྱས་ཀྱིས་ཉིན་རེར་ཆོ་འཕྲུལ་རེ་བསྟན་ནས་སློབ་མའི་དད་པ་འཕེལ་བར་མཛད་ཅེས་གྲགས།" }
+  },
+  "sagadawa": {
+    "tib": "ས་ག་ཟླ་བའི་དུས་ཆེན།",
+    "when": { "de": "15. Tag des 4. Monats", "en": "Day 15 of month 4", "zh": "藏历四月十五", "bo": "བོད་ཟླ་༤ ཚེས་༡༥" },
+    "title": { "de": "Saga Dawa Düchen", "en": "Saga Dawa Düchen", "zh": "萨嘎达瓦节", "bo": "ས་ག་ཟླ་བའི་དུས་ཆེན།" },
+    "text": { "de": "Der höchste Festtag: Geburt, Erwachen und Parinirvana des Buddha. Viele verzichten den ganzen Monat auf Fleisch.", "en": "The holiest day: the Buddha’s birth, awakening and parinirvana. Many people avoid meat for the whole month.", "zh": "纪念佛陀诞生、成道与涅槃，是最殊胜的节日。许多人整个月吃素。", "bo": "སངས་རྒྱས་སྐུ་བལྟམས་པ་དང་། མངོན་པར་སངས་རྒྱས་པ། མྱ་ངན་ལས་འདས་པའི་དུས་ཆེན། མི་མང་པོས་ཟླ་བ་གཅིག་རིང་ཤ་སྤོང་གི་ཡོད།" }
+  },
+  "chokhor": {
+    "tib": "ཆོས་འཁོར་དུས་ཆེན།",
+    "when": { "de": "4. Tag des 6. Monats", "en": "Day 4 of month 6", "zh": "藏历六月初四", "bo": "བོད་ཟླ་༦ ཚེས་༤" },
+    "title": { "de": "Chökhor Düchen", "en": "Chökhor Düchen", "zh": "初转法轮节", "bo": "ཆོས་འཁོར་དུས་ཆེན།" },
+    "text": { "de": "Der Buddha lehrte in Sarnath zum ersten Mal und erklärte die Vier Edlen Wahrheiten.", "en": "The Buddha taught for the first time at Sarnath and explained the Four Noble Truths.", "zh": "佛陀在鹿野苑第一次说法，讲四圣谛。", "bo": "སངས་རྒྱས་ཀྱིས་ཝཱ་རཱ་ཎ་སཱིར་ཆོས་འཁོར་དང་པོ་བསྐོར་ནས་འཕགས་པའི་བདེན་པ་བཞི་གསུངས།" }
+  },
+  "lhabab": {
+    "tib": "ལྷ་བབས་དུས་ཆེན།",
+    "when": { "de": "22. Tag des 9. Monats", "en": "Day 22 of month 9", "zh": "藏历九月廿二", "bo": "བོད་ཟླ་༩ ཚེས་༢༢" },
+    "title": { "de": "Lhabab Düchen", "en": "Lhabab Düchen", "zh": "天降节", "bo": "ལྷ་བབས་དུས་ཆེན།" },
+    "text": { "de": "Der Abstieg des Buddha aus dem Himmel der Dreiunddreißig, wo er seine Mutter gelehrt hatte.", "en": "The Buddha’s descent from the Heaven of the Thirty-Three, where he had taught his mother.", "zh": "佛陀在三十三天为母亲说法后，重返人间。", "bo": "སངས་རྒྱས་ཀྱིས་སུམ་ཅུ་རྩ་གསུམ་གྱི་གནས་སུ་ཡུམ་ལ་ཆོས་གསུངས་རྗེས་མི་ཡུལ་དུ་ཕེབས་པའི་ཉིན།" }
+  },
+  "ngamcho": {
+    "tib": "དགའ་ལྡན་ལྔ་མཆོད།",
+    "when": { "de": "25. Tag des 10. Monats", "en": "Day 25 of month 10", "zh": "藏历十月廿五", "bo": "བོད་ཟླ་༡༠ ཚེས་༢༥" },
+    "title": { "de": "Ganden Ngamchö", "en": "Ganden Ngamchö", "zh": "燃灯节", "bo": "དགའ་ལྡན་ལྔ་མཆོད།" },
+    "text": { "de": "Todestag von Je Tsongkhapa. Am Abend stehen Lichter auf Dächern und Fensterbänken.", "en": "The anniversary of Je Tsongkhapa’s passing. In the evening, lights stand on roofs and window sills.", "zh": "宗喀巴大师圆寂纪念日。入夜后，屋顶和窗台点满灯火。", "bo": "རྗེ་ཙོང་ཁ་པ་སྐུ་གཤེགས་པའི་དུས་དྲན། དགོང་མོར་ཐོག་ཁ་དང་སྒེའུ་ཁུང་དུ་མར་མེ་འབུལ།" }
+  },
+  "medizin": {
+    "tib": "སྨན་བླ།",
+    "title": { "de": "Medizinbuddha-Tag", "en": "Medicine Buddha day", "zh": "药师佛日", "bo": "སྨན་བླའི་མཆོད་པ།" },
+    "when": { "de": "jeder 8. Tag", "en": "every 8th day", "zh": "每月初八", "bo": "ཟླ་རེའི་ཚེས་༨" },
+    "text": { "de": "Praxis für Kranke und für alle, die sie pflegen. Auch Tara wird an diesem Tag verehrt.", "en": "Practice for the sick and for those who care for them. Tara is also honoured on this day.", "zh": "为病人和照顾他们的人修持，此日也修度母。", "bo": "ནད་པ་དང་ནད་གཡོག་གི་ཆེད་དུ་ཉམས་ལེན། ཉིན་འདིར་རྗེ་བཙུན་སྒྲོལ་མའང་མཆོད།" }
+  },
+  "guru": {
+    "tib": "ཚེས་བཅུ།",
+    "title": { "de": "Guru-Rinpoche-Tag", "en": "Guru Rinpoche day", "zh": "莲师荟供日", "bo": "ཚེས་བཅུའི་མཆོད་པ།" },
+    "when": { "de": "jeder 10. Tag", "en": "every 10th day", "zh": "每月初十", "bo": "ཟླ་རེའི་ཚེས་༡༠" },
+    "text": { "de": "Tsechu, der zehnte Tag. Man gedenkt Padmasambhavas und bringt ein Tsok, ein gemeinsames Festopfer, dar.", "en": "Tsechu, the tenth day. Padmasambhava is remembered with a tsok, a shared feast offering.", "zh": "“次久”即初十，忆念莲花生大士，共修荟供。", "bo": "གུ་རུ་རིན་པོ་ཆེ་རྗེས་སུ་དྲན་ཞིང་ཚོགས་ཀྱི་འཁོར་ལོ་འབུལ།" }
+  },
+  "vollmond": {
+    "tib": "ཉ་གང་།",
+    "title": { "de": "Vollmondtag", "en": "Full moon day", "zh": "满月日", "bo": "ཉ་གང་།" },
+    "when": { "de": "jeder 15. Tag", "en": "every 15th day", "zh": "每月十五", "bo": "ཟླ་རེའི་ཚེས་༡༥" },
+    "text": { "de": "Tag des Buddha Amitabha. Viele nehmen für einen Tag die acht Mahayana-Gelübde.", "en": "Day of Buddha Amitabha. Many take the eight Mahayana precepts for one day.", "zh": "阿弥陀佛日。许多人受持一日大乘八关斋戒。", "bo": "སངས་རྒྱས་འོད་དཔག་མེད་ཀྱི་ཉིན། མི་མང་པོས་ཉིན་གཅིག་ཐེག་ཆེན་གསོ་སྦྱོང་བསྲུང་།" }
+  },
+  "dakini": {
+    "tib": "མཁའ་འགྲོའི་དུས་ཆེན།",
+    "title": { "de": "Dakini-Tag", "en": "Dakini day", "zh": "空行母荟供日", "bo": "མཁའ་འགྲོའི་མཆོད་པ།" },
+    "when": { "de": "jeder 25. Tag", "en": "every 25th day", "zh": "每月廿五", "bo": "ཟླ་རེའི་ཚེས་༢༥" },
+    "text": { "de": "Tsok zu Ehren der Dakinis, der weiblichen Verkörperungen von Weisheit.", "en": "Tsok in honour of the dakinis, the female embodiments of wisdom.", "zh": "向空行母，即智慧的女性化现，献上荟供。", "bo": "ཤེས་རབ་ཀྱི་རང་གཟུགས་མཁའ་འགྲོ་མ་རྣམས་ལ་ཚོགས་འབུལ།" }
+  },
+  "neumond": {
+    "tib": "གནམ་གང་།",
+    "title": { "de": "Neumondtag", "en": "New moon day", "zh": "新月日", "bo": "གནམ་གང་།" },
+    "when": { "de": "jeder 30. Tag", "en": "every 30th day", "zh": "每月三十", "bo": "ཟླ་རེའི་ཚེས་༣༠" },
+    "text": { "de": "Tag des Buddha Shakyamuni. In Klöstern erneuern Mönche und Nonnen ihre Gelübde (Sojong).", "en": "Day of Buddha Shakyamuni. In monasteries, monks and nuns renew their vows (sojong).", "zh": "释迦牟尼佛日。寺院僧尼此日诵戒（布萨）。", "bo": "སངས་རྒྱས་ཤཱཀྱ་ཐུབ་པའི་ཉིན། དགོན་པར་དགེ་འདུན་པས་གསོ་སྦྱོང་མཛད།" }
+  }
 }
