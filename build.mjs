@@ -28,9 +28,15 @@ function build() {
   const hash = createHash('sha1');
   for (const d of ['src/css', 'src/js', 'static']) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) { const q = path.join(ROOT, d, f); if (fs.statSync(q).isFile()) hash.update(f).update(fs.readFileSync(q)); }
   const V = hash.digest('hex').slice(0, 8);
+  // Stand der ganzen Website (Texte, Vorlagen, Gestaltung): die Seite vergleicht ihn beim Öffnen und lädt sich bei Bedarf neu
+  const all = createHash('sha1').update(V);
+  const walk = (d) => { for (const f of fs.readdirSync(d).sort()) { const q = path.join(d, f); fs.statSync(q).isDirectory() ? walk(q) : all.update(f).update(fs.readFileSync(q)); } };
+  walk(path.join(ROOT, 'content')); walk(path.join(ROOT, 'static')); walk(path.join(ROOT, 'src')); all.update(fs.readFileSync(path.join(ROOT, 'build.mjs'))).update(today);
+  const BUILD = all.digest('hex').slice(0, 10);
   for (const f of fs.readdirSync(path.join(OUT, 'assets/js'))) { const q = path.join(OUT, 'assets/js', f); fs.writeFileSync(q, fs.readFileSync(q, 'utf8').replace(/((?:from|import\()\s*')(\.\/[\w-]+\.js)'/g, `$1$2?v=${V}'`)); }
   const stamp1 = (h) => h.replace(/((?:href|src)="[^"]*(?:assets\/(?:css|js)\/[\w-]+\.(?:css|js)|logo-\w+\.webp|icon-[\w-]+\.png))"/g, `$1?v=${V}"`);
   const write = (p, s) => { const q = path.join(OUT, p); fs.mkdirSync(path.dirname(q), { recursive: true }); fs.writeFileSync(q, s); };
+  write('version.json', JSON.stringify({ v: BUILD }));
   write('assets/frieze.svg', friezeTile); write('.nojekyll', '');
   if (C.domain) write('CNAME', C.domain + '\n');
 
@@ -101,6 +107,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 <link rel="preload" href="${R}assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}assets/css/fonts.css">${L === 'zh' ? `<link rel="stylesheet" href="${R}assets/css/fonts-zh.css">` : ''}<link rel="stylesheet" href="${R}assets/css/site.css">
 <script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>(function(){var b='${BUILD}';function c(){fetch('${R}version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var k='neu-'+j.v+location.pathname;if(!j.v||j.v===b||sessionStorage.getItem(k)||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName))return;sessionStorage.setItem(k,1);return fetch(location.pathname+location.search,{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})}c();addEventListener('pageshow',function(e){if(e.persisted)c()})})()</script>
 <script type="application/json" id="site-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script type="module" src="${R}assets/js/main.js"></script>${head}${ld}
 </head>
