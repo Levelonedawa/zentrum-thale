@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { symbol, motifPanel, scene, friezeTile, frieze } from './src/art.mjs';
 import { holyDays, expandEvents, toTibetan, tibDigits, fromTibetan, YEARLY, MONTHLY } from './src/js/tibcal.js';
 import { esc, eventRow, fmt, dayNum, num, berlinToday, addDays, tibDateText } from './src/js/events.js';
@@ -23,6 +24,12 @@ function build() {
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
   for (const d of ['css', 'js', 'fonts']) fs.cpSync(path.join(ROOT, 'src', d), path.join(OUT, 'assets', d), { recursive: true });
   fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true, filter: (p) => !p.endsWith('.gitkeep') });
+  // Versionsnummer an allen Dateien: nach jeder Änderung lädt der Browser sicher die neue Fassung
+  const hash = createHash('sha1');
+  for (const d of ['src/css', 'src/js', 'static']) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) { const q = path.join(ROOT, d, f); if (fs.statSync(q).isFile()) hash.update(f).update(fs.readFileSync(q)); }
+  const V = hash.digest('hex').slice(0, 8);
+  for (const f of fs.readdirSync(path.join(OUT, 'assets/js'))) { const q = path.join(OUT, 'assets/js', f); fs.writeFileSync(q, fs.readFileSync(q, 'utf8').replace(/((?:from|import\()\s*')(\.\/[\w-]+\.js)'/g, `$1$2?v=${V}'`)); }
+  const stamp1 = (h) => h.replace(/((?:href|src)="[^"]*(?:assets\/(?:css|js)\/[\w-]+\.(?:css|js)|logo-\w+\.webp|icon-[\w-]+\.png))"/g, `$1?v=${V}"`);
   const write = (p, s) => { const q = path.join(OUT, p); fs.mkdirSync(path.dirname(q), { recursive: true }); fs.writeFileSync(q, s); };
   write('assets/frieze.svg', friezeTile); write('.nojekyll', '');
   if (C.domain) write('CNAME', C.domain + '\n');
@@ -100,7 +107,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 <body class="${cls}">
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site"><div class="bar">
-<a class="brand" href="${link('')}"><img class="l-dunkel" src="${R}logo-dunkel.webp" width="752" height="900" alt=""><img class="l-hell" src="${R}logo-hell.webp" width="752" height="900" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
+<a class="brand" href="${link('')}"><img class="l-dunkel" src="${R}logo-dunkel.webp" width="62" height="74" alt=""><img class="l-hell" src="${R}logo-hell.webp" width="62" height="74" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
 <nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a><div class="lang lang-m" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''}>${LNAME[l]}</a>`).join('')}</div></nav>
 <div class="tools">
 <div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中', bo: 'བོད' }[l]}</a>`).join('')}</div>
@@ -112,7 +119,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 ${fill(body)}
 </main>
 <footer class="site">${frieze()}<div class="wrap foot">
-<div class="foot-lead"><img src="${R}logo-hell.webp" width="752" height="900" alt="${esc(NAME)}" loading="lazy"><p>${L === 'bo' ? u.dedication.replace('། །', '།<br>') : u.dedication}</p></div>
+<div class="foot-lead"><img src="${R}logo-hell.webp" width="200" height="239" alt="${esc(NAME)}" loading="lazy"><p>${L === 'bo' ? u.dedication.replace('། །', '།<br>') : u.dedication}</p></div>
 <div><h2>${u.footer_contact}</h2><p>${esc(NAME)}<br>${esc(SUB)}<br>${C.address.street ? esc(C.address.street) + '<br>' : ''}${C.address.zip} ${esc(C.address.city)}</p><p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : `${u.f_email}: ${u.soon}`}${C.phone ? `<br><a href="tel:${C.phone.replace(/[^+\d]/g, '')}">${esc(C.phone)}</a>` : ''}</p>${soc ? `<ul class="plain">${soc}</ul>` : ''}</div>
 <nav aria-label="${u.menu}"><ul class="plain cols">${['zentrum', 'buddhismus', 'praxis', 'programm', 'feiertage', 'butterlampen', 'mediathek', 'glossar', 'aktuelles', 'besuch', 'mitmachen', 'spenden', 'kontakt'].map((s) => `<li><a href="${link(s)}">${label(s)}</a></li>`).join('')}</ul></nav>
 <div class="foot-end"><ul class="plain row"><li><a href="${link('impressum')}">${u.nav_impressum}</a></li><li><a href="${link('datenschutz')}">${u.nav_datenschutz}</a></li><li><a href="${R}${LP}feed.xml">RSS</a></li></ul><p>${u.credits}</p></div>
@@ -120,7 +127,7 @@ ${fill(body)}
 <dialog id="search" aria-label="${u.search}"><form method="dialog"><div class="sbar"><input type="search" id="q" placeholder="${u.search_ph}" aria-label="${u.search}" autocomplete="off"><button class="btn line" value="x">${u.close}</button></div></form><ul id="hits"></ul></dialog>
 <dialog id="event" aria-labelledby="ev-title"><div class="ev-body"></div></dialog>
 </body></html>`;
-      write(is404 ? '404.html' : dir + 'index.html', L === 'bo' ? html.replace(/།[:,] /g, '། ') : html);
+      write(is404 ? '404.html' : dir + 'index.html', stamp1(L === 'bo' ? html.replace(/།[:,] /g, '། ') : html));
       if (!is404) { urls.push(dir); if (!['impressum', 'datenschutz'].includes(slug)) search[L].push({ u: slug ? slug + '/' : '', t: title || NAME, x: desc }); }
     };
 
