@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { symbol, motifPanel, scene, friezeTile, frieze } from './src/art.mjs';
+import { symbol, motifPanel, scene, friezeTile, bodLabel, frieze } from './src/art.mjs';
 import { holyDays, expandEvents, toTibetan, tibDigits, fromTibetan, YEARLY, MONTHLY } from './src/js/tibcal.js';
 import { esc, eventRow, fmt, dayNum, num, berlinToday, addDays, tibDateText } from './src/js/events.js';
 import * as legal from './src/legal.mjs';
@@ -108,9 +108,9 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${HTMLLANG[l]}" href="${SITE
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site"><div class="bar">
 <a class="brand" href="${link('')}"><img class="l-dunkel" src="${R}logo-dunkel.webp" width="62" height="74" alt=""><img class="l-hell" src="${R}logo-hell.webp" width="62" height="74" alt=""><span><b>${esc(NAME)}</b><i>${esc(SUB)}</i></span></a>
-<nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a><div class="lang lang-m" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''}>${LNAME[l]}</a>`).join('')}</div></nav>
+<nav id="nav" aria-label="${u.menu}"><ul>${nav}</ul><a class="btn gold" href="${link('spenden')}">${u.nav_spenden}</a><div class="lang lang-m" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} aria-label="${LNAME[l]}">${l === 'bo' ? bodLabel('lang') : LNAME[l]}</a>`).join('')}</div></nav>
 <div class="tools">
-<div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中', bo: 'བོད' }[l]}</a>`).join('')}</div>
+<div class="lang" role="group" aria-label="${u.language}">${LANGS.map((l) => `<a href="${alt(l)}" lang="${HTMLLANG[l]}" hreflang="${HTMLLANG[l]}"${l === L ? ' aria-current="true"' : ''} title="${LNAME[l]}" aria-label="${LNAME[l]}">${{ de: 'DE', en: 'EN', zh: '中', bo: bodLabel('kurz') }[l]}</a>`).join('')}</div>
 <button type="button" class="ico" data-search aria-label="${u.search}"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button>
 <button type="button" class="ico" data-theme-toggle aria-label="${u.theme}"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></svg></button>
 <button type="button" class="ico burger" data-menu aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>

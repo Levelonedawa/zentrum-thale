@@ -197,10 +197,10 @@ footer.site{background:var(--penbe);color:#fff}footer a{color:#fff}.foot{display
 html:lang(bo){font-synthesis:none}:lang(bo) body{font-family:"Jomolhari","Alegreya Sans",sans-serif;font-size:1.32rem;line-height:1.85}
 :lang(bo) :is(h1,h2,h3,strong,summary,dt,.btn){font-weight:400;letter-spacing:0;line-height:1.6}:lang(bo) h1{font-size:clamp(2.2rem,4.8vw,3.8rem)}:lang(bo) h2{font-size:clamp(1.8rem,3vw,2.5rem)}:lang(bo) h3{font-size:1.6rem}
 :lang(bo) .hero-txt h1{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:none;line-height:1.5}:lang(bo) :is(.big,.hero .lead,.phead p){line-height:1.8}:lang(bo) .top{font-size:1.2rem}:lang(bo) .brand b{line-height:1.5;font-weight:400}:lang(bo) .brand i{line-height:1.5}:lang(bo) .doors a>span,:lang(bo) .ev-date,:lang(bo) .feast-d{line-height:1.6}:lang(bo) .cell .h,:lang(bo) .cell .e{line-height:1.5;font-size:1.05rem}
-.lang a:lang(bo){font-family:var(--tib)}
+
 @media(max-width:620px){:lang(bo) body{font-size:1.2rem}}
 /* Tibetische Buchstaben hängen von der Kopflinie herab und sitzen sonst zu hoch. Oben mehr, unten weniger Abstand. */
-.tools .lang,.lang.lang-m{align-items:stretch}.lang a{display:flex;align-items:center;line-height:1.5}
-.tools .lang a:lang(bo){font-size:1.22rem;line-height:1;padding-top:.3em;padding-bottom:0}.lang-m a:lang(bo){font-size:1.35rem;line-height:1;padding-top:.3em;padding-bottom:0}
+.tools .lang,.lang.lang-m{align-items:stretch}.lang a{display:flex;align-items:center;line-height:1.5;font-family:"Alegreya Sans","PingFang SC","Microsoft YaHei",sans-serif}
+.bod{--b:.68em;height:calc(var(--h)*var(--b));width:calc(var(--w)*var(--b));max-width:none;fill:currentColor;margin:-.5em 0;overflow:visible}
 :lang(bo) .btn{padding-top:.62em;padding-bottom:.22em}:lang(bo) header nav .btn{padding-top:.5em;padding-bottom:.1em}
 :lang(bo) .top{padding-top:.88em;padding-bottom:.52em}:lang(bo) .top svg{position:relative;top:-.06em}:lang(bo) .tag{padding-top:.2em;padding-bottom:0;line-height:1.4}:lang(bo) .seg button{padding-top:.42em;padding-bottom:.1em}
